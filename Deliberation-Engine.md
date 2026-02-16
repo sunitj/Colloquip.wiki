@@ -153,6 +153,12 @@ engine:
   low_energy_rounds: 3
   refractory_period: 2
   hysteresis_threshold: 3
+  phase_max_tokens:
+    explore: 512
+    debate: 640
+    deepen: 512
+    converge: 384
+    synthesis: 1024
 
 energy:
   window: 10
@@ -180,6 +186,11 @@ energy:
 | `low_energy_rounds` | Consecutive low-energy rounds needed to trigger termination |
 | `refractory_period` | Minimum turns an agent must wait between consecutive posts |
 | `hysteresis_threshold` | Posts required in a new phase before the observer commits to a phase transition |
+| `phase_max_tokens.explore` | Max API tokens for agent responses during EXPLORE phase (default 512) |
+| `phase_max_tokens.debate` | Max API tokens for agent responses during DEBATE phase (default 640) |
+| `phase_max_tokens.deepen` | Max API tokens for agent responses during DEEPEN phase (default 512) |
+| `phase_max_tokens.converge` | Max API tokens for agent responses during CONVERGE phase (default 384) |
+| `phase_max_tokens.synthesis` | Max API tokens for synthesis generation (default 1024) |
 | `window` | Number of recent posts used for energy and metric calculations |
 | `weights` | Relative importance of each energy component |
 

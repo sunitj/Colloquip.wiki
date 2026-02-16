@@ -111,6 +111,24 @@ Phase mandates are encoded in each agent's configuration and are included in the
 
 ---
 
+## Response Length Limits
+
+Each phase enforces a word limit via prompt instructions, backed by a configurable `max_tokens` API cap as a safety net. This prevents walls of text and keeps responses appropriately sized for each phase's purpose.
+
+| Phase | Word Limit (prompt) | max_tokens (API) | Rationale |
+|-------|-------------------|-------------------|-----------|
+| EXPLORE | 250 | 512 | Sketch ideas concisely; 2-3 paragraphs |
+| DEBATE | 300 | 640 | Needs room for evidence + citations |
+| DEEPEN | 250 | 512 | Focused depth; verbosity is the enemy |
+| CONVERGE | 150 | 384 | ONE paragraph, final position |
+| SYNTHESIS | (separate) | 1024 | ConsensusMap needs structure |
+
+The word limit instruction is appended to each phase mandate in the system prompt (e.g., `**WORD LIMIT**: Keep your analysis under 250 words.`). The `max_tokens` cap is passed to the LLM API call and acts as a hard cutoff if the model exceeds the soft word limit.
+
+These limits are configurable in `config/engine.yaml` under `engine.phase_max_tokens`. See the [Deliberation Engine](Deliberation-Engine) wiki page for the full configuration reference.
+
+---
+
 ## Red Team Agents
 
 Red team agents are a critical safeguard against premature consensus and echo chamber effects.
