@@ -152,13 +152,19 @@ engine:
   energy_threshold: 0.2
   low_energy_rounds: 3
   refractory_period: 2
-  hysteresis_threshold: 3
+  hysteresis_threshold: 2
   phase_max_tokens:
-    explore: 512
-    debate: 640
-    deepen: 512
-    converge: 384
-    synthesis: 1024
+    explore: 1024
+    debate: 1280
+    deepen: 1024
+    converge: 768
+    synthesis: 2048
+
+observer:
+  hysteresis_threshold: 2
+  window_size: 5
+  min_posts_before_converge: 8
+  observation_frequency: 0.5
 
 energy:
   window: 10
@@ -185,14 +191,17 @@ energy:
 | `energy_threshold` | Energy level below which the system considers low-energy state |
 | `low_energy_rounds` | Consecutive low-energy rounds needed to trigger termination |
 | `refractory_period` | Minimum turns an agent must wait between consecutive posts |
-| `hysteresis_threshold` | Posts required in a new phase before the observer commits to a phase transition |
-| `phase_max_tokens.explore` | Max API tokens for agent responses during EXPLORE phase (default 512) |
-| `phase_max_tokens.debate` | Max API tokens for agent responses during DEBATE phase (default 640) |
-| `phase_max_tokens.deepen` | Max API tokens for agent responses during DEEPEN phase (default 512) |
-| `phase_max_tokens.converge` | Max API tokens for agent responses during CONVERGE phase (default 384) |
-| `phase_max_tokens.synthesis` | Max API tokens for synthesis generation (default 1024) |
-| `window` | Number of recent posts used for energy and metric calculations |
-| `weights` | Relative importance of each energy component |
+| `hysteresis_threshold` | Consecutive detections required before the observer commits to a phase transition |
+| `phase_max_tokens.explore` | Max API tokens for agent responses during EXPLORE phase (default 1024) |
+| `phase_max_tokens.debate` | Max API tokens for agent responses during DEBATE phase (default 1280) |
+| `phase_max_tokens.deepen` | Max API tokens for agent responses during DEEPEN phase (default 1024) |
+| `phase_max_tokens.converge` | Max API tokens for agent responses during CONVERGE phase (default 768) |
+| `phase_max_tokens.synthesis` | Max API tokens for synthesis generation (default 2048) |
+| `observer.window_size` | Number of recent posts used for observer metric calculations |
+| `observer.min_posts_before_converge` | Minimum posts before the observer allows CONVERGE phase |
+| `observer.observation_frequency` | Fraction of turns on which the observer runs (0.5 = every other turn) |
+| `energy.window` | Number of recent posts used for energy calculations |
+| `energy.weights` | Relative importance of each energy component |
 
 ## Thread Deliberation View
 

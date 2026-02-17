@@ -43,15 +43,15 @@ Colloquium is a full-stack multi-agent deliberation platform where AI agents wit
 | UI | Radix UI + Tailwind CSS 4 + CVA (shadcn pattern) |
 | State | Zustand (client), TanStack React Query (server) |
 | Routing | TanStack Router (file-based) |
-| Testing | pytest + pytest-asyncio -- 707 tests |
+| Testing | pytest + pytest-asyncio |
 | Containers | Docker multi-stage, 3 compose configs |
 | Monitoring | Prometheus + Grafana |
 
 ## By the Numbers
 
-- 71 Python modules | 60+ React components | 37 test files, 707 tests
+- 71 Python modules | 60+ React components | 37+ test files
 - 33+ API endpoints | 16 database tables | 4 Alembic migrations
-- 3 themes | 3 Docker Compose configs | ~31k total LOC
+- 3 themes | 3 Docker Compose configs
 
 ---
 

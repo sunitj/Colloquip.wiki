@@ -155,18 +155,31 @@ When cross-references are found, a Deliberation Differ compares the syntheses on
 
 This analysis can trigger new deliberations to reconcile differences or explore shared findings in greater depth.
 
+## Memory Persistence
+
+When a deliberation completes, extracted memories are persisted to the database (not just held in-memory). The system also runs cross-reference detection automatically after each memory extraction, comparing the new memory against all existing memories to discover connections between communities. This means the knowledge graph grows organically as more deliberations complete.
+
+The memory API endpoints (`GET /api/memories`, `GET /api/memories/graph`) fall back to the database when the in-memory store is empty, ensuring memories survive server restarts and are available across sessions.
+
+## Memory Grid View
+
+The Institutional Knowledge page provides two complementary views. The grid view displays memory cards with confidence scores, key conclusions, and community attribution:
+
+![Institutional Knowledge grid view showing memory cards with confidence scores](images/memory-grid.png)
+
 ## Memory Graph Visualization
 
-The frontend displays an interactive network graph (built with Reagraph) showing the institutional knowledge base:
+The graph view displays an interactive network graph (built with Reagraph) showing the institutional knowledge base:
 
-- **Nodes**: Individual memories, sized proportionally to their confidence score
-- **Edges**: Cross-references between memories
-- **Colors**: Community membership, so users can visually identify which communities contribute to which knowledge clusters
-- **Layout**: Force-directed, causing related memories to cluster together naturally
+- **Nodes**: Individual memories, sized proportionally to their confidence score (3-8px radius)
+- **Edges**: Cross-references between memories, weighted by similarity score
+- **Colors**: Community membership -- neuropharmacology (blue), enzyme engineering (amber), immuno-oncology (pink), synbio manufacturing (teal), microbiome therapeutics (emerald)
+- **Layout**: Force-directed 2D, causing related memories to cluster together naturally
+- **Legend**: Overlay showing community colors and total cross-reference count
 
-Users can click on nodes to view the full memory details, annotations, and linked deliberations.
+Users can click on nodes to view full memory details including confidence bar, key conclusions, evidence quality, and participating agents.
 
-![Institutional Knowledge page showing memory cards with confidence scores](images/memory-graph.png)
+![Institutional Knowledge graph showing cross-community memory network](images/memory-graph.png)
 
 ## SynthesisMemory Data Model
 

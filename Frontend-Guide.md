@@ -122,14 +122,14 @@ Connects the Zustand deliberation store to the WebSocket service. Manages the co
 
 ### useDeliberation()
 
-Higher-level hook for stateful deliberation management. Wraps WebSocket and API calls.
+Higher-level hook for stateful deliberation management. Wraps WebSocket and API calls. When loading a session that is still running, the hook automatically reconnects the WebSocket to enable real-time updates and human intervention.
 
 **Returns:**
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `createAndStart(data)` | function | Create session via API and start via WebSocket |
-| `loadSession(sessionId)` | function | Load historical session data |
+| `loadSession(sessionId)` | function | Load historical session data; reconnects WebSocket if session is still running |
 | `reset()` | function | Clear deliberation state |
 | `intervene(type, content)` | function | Submit intervention |
 

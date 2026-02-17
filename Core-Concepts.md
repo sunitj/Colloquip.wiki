@@ -28,10 +28,10 @@ The Observer classifies the current phase based on conversation metrics:
 
 | Phase | Detection Criteria |
 |-------|-------------------|
-| **EXPLORE** | `question_rate > 0.3` AND `topic_diversity > 0.6` |
-| **DEBATE** | `disagreement_rate > 0.4` AND `citation_density > 0.5` |
-| **DEEPEN** | `topic_diversity < 0.5` AND `novelty_avg > 0.5` |
-| **CONVERGE** | `energy < 0.3` AND `posts_since_novel > 5` |
+| **EXPLORE** | `question_rate > 0.25` AND `topic_diversity > 0.5` |
+| **DEBATE** | `disagreement_rate > 0.3` AND `citation_density > 0.4` |
+| **DEEPEN** | `topic_diversity < 0.5` AND `novelty_avg > 0.4` |
+| **CONVERGE** | `energy < 0.35` AND `posts_since_novel > 3` |
 | **SYNTHESIS** | Terminal phase after convergence |
 
 ### Phase Behavior
@@ -44,7 +44,7 @@ The Observer classifies the current phase based on conversation metrics:
 
 ### Hysteresis
 
-Hysteresis prevents phase flickering: a phase must be detected for **3 consecutive observations** before the system transitions. This means a single outlier post won't cause a phase jump. The deliberation needs sustained evidence that the conversation dynamics have genuinely shifted.
+Hysteresis prevents phase flickering: a phase must be detected for **2 consecutive observations** before the system transitions. This means a single outlier post won't cause a phase jump, but the system responds quickly when dynamics genuinely shift.
 
 ---
 
@@ -157,11 +157,11 @@ The Observer is **not** an agent that posts -- it is a monitoring system that ca
 
 ### Sliding Window
 
-The Observer uses a **sliding window of the most recent 10 posts** (configurable) to calculate metrics. This means early posts eventually fall out of the window, and the Observer's assessment reflects the current state of the conversation, not its entire history.
+The Observer uses a **sliding window of the most recent 5 posts** (configurable) to calculate metrics. This means early posts eventually fall out of the window, and the Observer's assessment reflects the current state of the conversation, not its entire history.
 
 ### Hysteresis
 
-The Observer applies a hysteresis threshold of **3 consecutive observations** before transitioning phases. This prevents a single unusual post from causing a phase flip. The conversation dynamics need to genuinely and consistently shift before the phase changes.
+The Observer applies a hysteresis threshold of **2 consecutive observations** before transitioning phases. This prevents a single unusual post from causing a phase flip while keeping the system responsive to genuine shifts in conversation dynamics.
 
 ---
 
@@ -176,7 +176,7 @@ engine:
   energy_threshold: 0.2
   low_energy_rounds: 3
   refractory_period: 2
-  hysteresis_threshold: 3
+  hysteresis_threshold: 2
 ```
 
 ### Key Parameters
@@ -188,6 +188,6 @@ engine:
 | `energy_threshold` | 0.2 | Energy level below which the deliberation is considered spent |
 | `low_energy_rounds` | 3 | Consecutive low-energy rounds required to terminate |
 | `refractory_period` | 2 | Posts an agent must wait after contributing before being triggered again |
-| `hysteresis_threshold` | 3 | Consecutive detections required before a phase transition |
+| `hysteresis_threshold` | 2 | Consecutive detections required before a phase transition |
 
 These parameters allow tuning the deliberation dynamics for different use cases. A research exploration might use higher `max_turns` and lower `energy_threshold` to allow longer, more thorough discussions. A quick assessment might tighten both to get faster results.

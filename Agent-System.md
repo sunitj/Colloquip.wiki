@@ -117,11 +117,11 @@ Each phase enforces a word limit via prompt instructions, backed by a configurab
 
 | Phase | Word Limit (prompt) | max_tokens (API) | Rationale |
 |-------|-------------------|-------------------|-----------|
-| EXPLORE | 250 | 512 | Sketch ideas concisely; 2-3 paragraphs |
-| DEBATE | 300 | 640 | Needs room for evidence + citations |
-| DEEPEN | 250 | 512 | Focused depth; verbosity is the enemy |
-| CONVERGE | 150 | 384 | ONE paragraph, final position |
-| SYNTHESIS | (separate) | 1024 | ConsensusMap needs structure |
+| EXPLORE | 250 | 1024 | Sketch ideas concisely; 2-3 paragraphs |
+| DEBATE | 300 | 1280 | Needs room for evidence + citations |
+| DEEPEN | 250 | 1024 | Focused depth; verbosity is the enemy |
+| CONVERGE | 150 | 768 | ONE paragraph, final position |
+| SYNTHESIS | (separate) | 2048 | ConsensusMap needs structure |
 
 The word limit instruction is appended to each phase mandate in the system prompt (e.g., `**WORD LIMIT**: Keep your analysis under 250 words.`). The `max_tokens` cap is passed to the LLM API call and acts as a hard cutoff if the model exceeds the soft word limit.
 

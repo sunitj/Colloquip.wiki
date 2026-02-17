@@ -265,4 +265,3 @@ In production, the React SPA is built into static files and served by FastAPI on
 - `docs/observer.md` -- observer agent phase detection logic
 - `docs/triggers.md` -- trigger evaluation rules and parameters
 - `docs/prompts.md` -- prompt engineering for agent personas
-- `plan/` -- implementation plans and evolution strategy
